@@ -8,7 +8,6 @@ Implementasi:
  - Newton-Raphson (analitik Jacobian)
  - Secant (Broyden rank-1 update) dengan inisialisasi Jacobian numerik
 
-Anda dapat mengubah tebakan awal, toleransi, dan NIM di bagian __main__ di bawah.
 """
 import math
 import numpy as np
@@ -93,7 +92,7 @@ def newton_system(x0, y0, tol=1e-6, maxit=200):
             return history, True, 'Converged'
     return history, False, 'MaxIter'
 
-# ---------- Utility: numeric jacobian ----------
+# ---------- Numeric jacobian ----------
 def numeric_jacobian(xy, h=1e-8):
     xy = np.array(xy, dtype=float)
     J = np.zeros((2,2), dtype=float)
@@ -141,7 +140,7 @@ def save_history_csv(hist, filename, header):
         for row in hist:
             writer.writerow(row)
 
-# ---------- Mapping NIMx -> pasangan g ----------
+# ---------- NIMx -> pasangan g ----------
 def get_g_pair_for_nimx(nimx):
     mapping = {
         0: (g1A, g2A, "g1A", "g2A"),
@@ -151,7 +150,7 @@ def get_g_pair_for_nimx(nimx):
     }
     return mapping[nimx % 4]
 
-# ---------- Demo runner ----------
+# ---------- Demo ----------
 def run_demo(nim_str="21120123130096", x0=1.5, y0=3.5, tol=1e-6, maxit=200, save_csv=True):
     # compute NIMx
     last_two = int(nim_str[-2:])
@@ -194,7 +193,6 @@ def run_demo(nim_str="21120123130096", x0=1.5, y0=3.5, tol=1e-6, maxit=200, save
     if save_csv:
         base_dir = "results_nonlinear_demo"
         os.makedirs(base_dir, exist_ok=True)
-        # jacobi
         save_history_csv(jac_hist, os.path.join(base_dir, f"jacobi_{g1_name}_{g2_name}.csv"),
                          ["iter","x","y","deltaX","deltaY"])
         save_history_csv(sei_hist, os.path.join(base_dir, f"seidel_{g1_name}_{g2_name}.csv"),
